@@ -1,0 +1,117 @@
+.navbar {
+  height: var(--navbar-height);
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.navbar__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar__menu-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar__menu-btn:hover {
+  background-color: var(--bg-subtle);
+}
+
+.navbar__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.navbar__workspace {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.navbar__separator {
+  color: var(--border-strong);
+}
+
+.navbar__current {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.navbar__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar__status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.navbar__status-pill--connected {
+  background-color: var(--success-soft);
+  border-color: rgba(5, 150, 105, 0.18);
+  color: #065f46;
+}
+
+.navbar__status-pill--error {
+  background-color: var(--danger-soft);
+  border-color: rgba(220, 38, 38, 0.18);
+  color: #991b1b;
+}
+
+@media (max-width: 960px) {
+  .navbar {
+    padding: 0 18px;
+  }
+
+  .navbar__menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar__workspace,
+  .navbar__separator,
+  .navbar__status-label {
+    display: none;
+  }
+
+  .navbar__status-pill {
+    padding: 7px;
+  }
+
+  .navbar__create-btn span {
+    display: none;
+  }
+
+  .navbar__create-btn {
+    padding: 9px 11px;
+  }
+}
