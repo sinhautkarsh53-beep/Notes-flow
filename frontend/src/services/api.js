@@ -24,6 +24,26 @@ export function clearToken() {
   localStorage.removeItem("token");
 }
 
+// Decode current user payload from stored JWT (client-side display only)
+export function getCurrentUser() {
+  const token = getToken();
+  if (!token) return null;
+
+  try {
+    const parts = token.split(".");
+    if (parts.length < 2) return null;
+    const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), "=");
+    const payload = JSON.parse(atob(padded));
+    return {
+      id: payload?.id ?? null,
+      email: typeof payload?.email === "string" ? payload.email : "",
+    };
+  } catch {
+    return null;
+  }
+}
+
 // Safely parse JSON response
 async function parseJsonSafe(response) {
   const text = await response.text();
@@ -175,8 +195,15 @@ export async function loginUser(email, password) {
 
 // Register
 export async function registerUser(email, password) {
-  return request("/auth/register", {
+  const data = await request("/auth/register", {
     method: "POST",
     body: JSON.stringify({ email, password }),
   });
+
+  if (data.token) {
+    saveToken(data.token);
+    window.dispatchEvent(new Event("auth:login"));
+  }
+
+  return data;
 }

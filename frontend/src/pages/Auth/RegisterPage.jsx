@@ -1,27 +1,31 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { User, Mail, Lock, ArrowRight, Loader2 } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { Mail, Lock, ArrowRight, Loader2 } from "lucide-react";
 import AuthLayout from "../../components/Auth/AuthLayout";
 import AuthInput from "../../components/Auth/AuthInput";
 import AuthAlert from "../../components/Auth/AuthAlert";
-import{registerUser} from "../../services/api";
+import { registerUser } from "../../services/api";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function getPasswordStrength(password) {
   if (!password) return { score: 0, label: "" };
+
   let score = 0;
+
   if (password.length >= 8) score += 1;
   if (/[A-Z]/.test(password) && /[a-z]/.test(password)) score += 1;
   if (/\d/.test(password)) score += 1;
   if (/[^A-Za-z0-9]/.test(password)) score += 1;
 
   const labels = ["", "Weak", "Fair", "Good", "Strong"];
+
   return { score, label: labels[score] || "Weak" };
 }
 
-export default function RegisterPage({ onSubmit }) {
-  const [fullName, setFullName] = useState("");
+export default function RegisterPage() {
+  const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -34,14 +38,7 @@ export default function RegisterPage({ onSubmit }) {
 
   const validate = () => {
     const errors = {};
-    const trimmedName = fullName.trim();
     const trimmedEmail = email.trim();
-
-    if (!trimmedName) {
-      errors.fullName = "Full name is required.";
-    } else if (trimmedName.length < 2) {
-      errors.fullName = "Full name must be at least 2 characters.";
-    }
 
     if (!trimmedEmail) {
       errors.email = "Email address is required.";
@@ -62,6 +59,7 @@ export default function RegisterPage({ onSubmit }) {
     }
 
     setFieldErrors(errors);
+
     return Object.keys(errors).length === 0;
   };
 
@@ -72,20 +70,24 @@ export default function RegisterPage({ onSubmit }) {
     if (!validate()) {
       setStatus({
         type: "error",
-        message: "Please fix the highlighted fields before creating your account.",
+        message: "Fix the highlighted fields before continuing.",
       });
       return;
     }
 
     setIsLoading(true);
+
     try {
-      await registerUser(email.trim(),password);
-   
-      
+      const data = await registerUser(email.trim(), password);
+
+      if (data?.token) {
+        navigate("/", { replace: true });
+        return;
+      }
+
       setStatus({
         type: "success",
-        message:
-          "Account Created Succesfully",
+        message: "Account created. Sign in to continue.",
       });
     } catch (err) {
       setStatus({
@@ -99,8 +101,10 @@ export default function RegisterPage({ onSubmit }) {
 
   return (
     <AuthLayout
-      title="Create your account"
-      subtitle="Start organizing notes and ideas with NotesFlow."
+      headline="Your ideas deserve a better space."
+      description="Bring written notes, visual sketches, and AI-powered clarity together in one calm workspace."
+      title="Create your account."
+      subtitle="Start organising your knowledge."
       footer={
         <p className="auth-switch">
           Already have an account?{" "}
@@ -118,27 +122,8 @@ export default function RegisterPage({ onSubmit }) {
         />
 
         <AuthInput
-          id="register-name"
-          label="Full name"
-          type="text"
-          value={fullName}
-          onChange={(e) => {
-            setFullName(e.target.value);
-            if (fieldErrors.fullName) {
-              setFieldErrors((prev) => ({ ...prev, fullName: "" }));
-            }
-          }}
-          placeholder="Alex Rivera"
-          autoComplete="name"
-          icon={User}
-          error={fieldErrors.fullName}
-          disabled={isLoading}
-          required
-        />
-
-        <AuthInput
           id="register-email"
-          label="Email address"
+          label="Email"
           type="email"
           value={email}
           onChange={(e) => {
@@ -147,7 +132,7 @@ export default function RegisterPage({ onSubmit }) {
               setFieldErrors((prev) => ({ ...prev, email: "" }));
             }
           }}
-          placeholder="you@company.com"
+          placeholder="you@domain.com"
           autoComplete="email"
           icon={Mail}
           error={fieldErrors.email}
@@ -167,7 +152,7 @@ export default function RegisterPage({ onSubmit }) {
                 setFieldErrors((prev) => ({ ...prev, password: "" }));
               }
             }}
-            placeholder="Create a strong password"
+            placeholder="At least 8 characters"
             autoComplete="new-password"
             icon={Lock}
             error={fieldErrors.password}
@@ -189,7 +174,9 @@ export default function RegisterPage({ onSubmit }) {
                   />
                 ))}
               </div>
-              <span className="auth-strength__label">{strength.label}</span>
+              <span className="auth-strength__label mono-meta">
+                {strength.label}
+              </span>
             </div>
           )}
         </div>
@@ -202,10 +189,13 @@ export default function RegisterPage({ onSubmit }) {
           onChange={(e) => {
             setConfirmPassword(e.target.value);
             if (fieldErrors.confirmPassword) {
-              setFieldErrors((prev) => ({ ...prev, confirmPassword: "" }));
+              setFieldErrors((prev) => ({
+                ...prev,
+                confirmPassword: "",
+              }));
             }
           }}
-          placeholder="Re-enter your password"
+          placeholder="Repeat password"
           autoComplete="new-password"
           icon={Lock}
           error={fieldErrors.confirmPassword}
@@ -220,13 +210,13 @@ export default function RegisterPage({ onSubmit }) {
         >
           {isLoading ? (
             <>
-              <Loader2 size={17} className="spin" />
+              <Loader2 size={16} strokeWidth={1.7} className="spin" />
               <span>Creating account...</span>
             </>
           ) : (
             <>
-              <span>Create account</span>
-              <ArrowRight size={17} />
+              <span>Create Account</span>
+              <ArrowRight size={16} strokeWidth={1.7} />
             </>
           )}
         </button>

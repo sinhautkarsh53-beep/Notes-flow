@@ -36,7 +36,7 @@ export default function DeleteConfirmModal({
       >
         <div className="confirm-modal__header">
           <div className="confirm-modal__icon" aria-hidden="true">
-            <AlertTriangle size={22} />
+            <AlertTriangle size={18} strokeWidth={1.5} />
           </div>
           <button
             type="button"
@@ -45,16 +45,15 @@ export default function DeleteConfirmModal({
             disabled={isDeleting}
             aria-label="Cancel deletion"
           >
-            <X size={18} />
+            <X size={18} strokeWidth={1.5} />
           </button>
         </div>
 
         <h2 id="delete-modal-title" className="confirm-modal__title">
-          Delete this note?
+          Delete note
         </h2>
         <p className="confirm-modal__desc">
-          You are about to permanently delete{" "}
-          <strong>“{note.title}”</strong> from PostgreSQL. This action cannot be
+          Permanently remove <strong>“{note.title}”</strong>? This cannot be
           undone.
         </p>
 
@@ -81,13 +80,13 @@ export default function DeleteConfirmModal({
           >
             {isDeleting ? (
               <>
-                <Loader2 size={16} className="spin" />
-                <span>Deleting...</span>
+                <Loader2 size={16} strokeWidth={1.5} className="spin" />
+                <span>Deleting</span>
               </>
             ) : (
               <>
-                <Trash2 size={16} />
-                <span>Delete Note</span>
+                <Trash2 size={16} strokeWidth={1.5} />
+                <span>Delete</span>
               </>
             )}
           </button>

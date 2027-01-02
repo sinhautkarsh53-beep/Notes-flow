@@ -10,14 +10,11 @@ import {
 } from "lucide-react";
 
 const PRESET_COLORS = [
-  { label: "Ink Black", value: "#0f172a" },
-  { label: "Slate", value: "#475569" },
-  { label: "Indigo", value: "#4f46e5" },
-  { label: "Blue", value: "#2563eb" },
-  { label: "Emerald", value: "#059669" },
-  { label: "Amber", value: "#d97706" },
-  { label: "Rose", value: "#e11d48" },
-  { label: "Violet", value: "#7c3aed" },
+  { label: "Black", value: "#111111" },
+  { label: "Charcoal", value: "#404040" },
+  { label: "Grey", value: "#737373" },
+  { label: "Mid Grey", value: "#a3a3a3" },
+  { label: "Light Grey", value: "#d4d4d4" },
 ];
 
 const BRUSH_SIZES = [2, 4, 8, 14, 22];
@@ -50,7 +47,7 @@ export default function DrawingToolbar({
           aria-pressed={tool === "pen"}
           title="Pen tool"
         >
-          <PenTool size={16} />
+          <PenTool size={16} strokeWidth={1.5} />
           <span>Pen</span>
         </button>
 
@@ -61,7 +58,7 @@ export default function DrawingToolbar({
           aria-pressed={tool === "eraser"}
           title="Eraser tool"
         >
-          <Eraser size={16} />
+          <Eraser size={16} strokeWidth={1.5} />
           <span>Eraser</span>
         </button>
       </div>
@@ -70,7 +67,7 @@ export default function DrawingToolbar({
 
       {/* Color Swatches & Picker */}
       <div className="drawing-toolbar__group drawing-toolbar__colors">
-        <span className="drawing-toolbar__label">Color</span>
+        <span className="drawing-toolbar__label">Ink</span>
         <div className="color-swatches">
           {PRESET_COLORS.map((swatch) => {
             const isActive =
@@ -99,7 +96,7 @@ export default function DrawingToolbar({
             title="Custom color picker"
             aria-label="Custom color picker"
           >
-            <Palette size={14} />
+            <Palette size={14} strokeWidth={1.5} />
             <input
               type="color"
               value={color}
@@ -149,7 +146,7 @@ export default function DrawingToolbar({
           className="brush-slider"
           aria-label="Brush thickness slider"
         />
-        <span className="brush-size-readout">{brushSize}px</span>
+        <span className="brush-size-readout mono-meta">{brushSize}px</span>
       </div>
 
       <div className="drawing-toolbar__divider" aria-hidden="true" />
@@ -164,7 +161,7 @@ export default function DrawingToolbar({
           title="Undo (Ctrl+Z)"
           aria-label="Undo"
         >
-          <Undo2 size={16} />
+          <Undo2 size={16} strokeWidth={1.5} />
         </button>
 
         <button
@@ -175,7 +172,7 @@ export default function DrawingToolbar({
           title="Redo (Ctrl+Y)"
           aria-label="Redo"
         >
-          <Redo2 size={16} />
+          <Redo2 size={16} strokeWidth={1.5} />
         </button>
 
         <button
@@ -185,25 +182,25 @@ export default function DrawingToolbar({
           disabled={!canClear}
           title="Clear canvas"
         >
-          <Trash2 size={15} />
+          <Trash2 size={16} strokeWidth={1.5} />
           <span>Clear</span>
         </button>
 
         <button
           type="button"
-          className="drawing-save-btn"
+          className="btn btn--primary"
           onClick={onSave}
           disabled={isSaving}
         >
           {isSaving ? (
             <>
-              <Loader2 size={16} className="spin" />
-              <span>Saving...</span>
+              <Loader2 size={16} strokeWidth={1.5} className="spin" />
+              <span>Saving</span>
             </>
           ) : (
             <>
-              <Save size={16} />
-              <span>{isEditing ? "Update Drawing" : "Save Drawing"}</span>
+              <Save size={16} strokeWidth={1.5} />
+              <span>{isEditing ? "Update" : "Save"}</span>
             </>
           )}
         </button>

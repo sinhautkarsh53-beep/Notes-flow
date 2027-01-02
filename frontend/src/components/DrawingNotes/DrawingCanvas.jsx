@@ -114,10 +114,22 @@ export default function DrawingCanvas({
         />
       </div>
       <div className="drawing-canvas-hint">
-        <span>
-          {tool === "eraser" ? "Eraser active" : "Pen active"} • {brushSize}px
+        <span className="mono-meta">
+          {tool === "eraser" ? "Eraser" : "Pen"} / {brushSize}px
         </span>
-        <span>Supports mouse, touch, and stylus • Ctrl+Z / Ctrl+Y</span>
+        <span className="drawing-canvas-keys">
+          <span>Undo</span>
+          <kbd className="kbd">Ctrl</kbd>
+          <span aria-hidden="true">+</span>
+          <kbd className="kbd">Z</kbd>
+          <span className="drawing-canvas-sep" aria-hidden="true">
+            /
+          </span>
+          <span>Redo</span>
+          <kbd className="kbd">Ctrl</kbd>
+          <span aria-hidden="true">+</span>
+          <kbd className="kbd">Y</kbd>
+        </span>
       </div>
     </div>
   );

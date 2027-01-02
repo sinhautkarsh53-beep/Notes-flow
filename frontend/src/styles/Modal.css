@@ -1,22 +1,21 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(4px);
+  background-color: rgba(17, 17, 17, 0.36);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 18px;
+  padding: 20px;
   z-index: 60;
-  animation: fadeIn 150ms ease-out;
+  animation: fadeIn var(--duration-fast) var(--ease);
 }
 
 .modal-card {
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lg);
-  animation: scaleIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  animation: modalEnter var(--duration-base) var(--ease);
 }
 
 .modal-close-btn {
@@ -29,6 +28,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: background-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
 }
 
 .modal-close-btn:hover:not(:disabled) {
@@ -40,12 +41,12 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 12px;
+  padding: 12px;
   border-radius: var(--radius-sm);
   background-color: var(--danger-soft);
-  border: 1px solid rgba(220, 38, 38, 0.22);
-  color: #991b1b;
-  font-size: 0.86rem;
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
+  font-size: 13px;
   font-weight: 500;
 }
 
@@ -53,7 +54,7 @@
 .confirm-modal {
   width: 100%;
   max-width: 420px;
-  padding: 22px 24px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -66,9 +67,9 @@
 }
 
 .confirm-modal__icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
   background-color: var(--danger-soft);
   color: var(--danger);
   display: flex;
@@ -78,21 +79,26 @@
 
 .confirm-modal__title {
   margin: 4px 0 0;
-  font-size: 1.12rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--text-primary);
 }
 
 .confirm-modal__desc {
-  margin: 0 0 6px;
-  font-size: 0.9rem;
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.6;
   color: var(--text-secondary);
 }
 
 .confirm-modal__actions {
   display: flex;
   justify-content: flex-end;
-  gap: 10px;
-  margin-top: 6px;
+  gap: 8px;
+  margin-top: 8px;
 }
 
 @keyframes fadeIn {
@@ -104,13 +110,13 @@
   }
 }
 
-@keyframes scaleIn {
+@keyframes modalEnter {
   from {
     opacity: 0;
-    transform: scale(0.97) translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: translateY(0);
   }
 }

@@ -13,13 +13,13 @@ import { summarizeNoteById } from "../../services/api";
 function formatSummaryError(err) {
   if (!err) return "Unable to generate summary right now.";
   if (err.status === 401) {
-    return "Unauthorized: Your session is missing or expired. Please sign in to use AI summarization.";
+    return "Your session expired. Sign in to generate summaries.";
   }
   if (err.status === 404) {
-    return "Note not found: It may have been deleted or belongs to a different account.";
+    return "Note not found. It may have been deleted or belongs to another account.";
   }
   if (err.status >= 500) {
-    return err.message || "Server error while generating the summary. Please try again.";
+    return err.message || "Server error while generating the summary.";
   }
   return err.message || "Unable to generate summary.";
 }
@@ -118,7 +118,7 @@ export default function NoteSummaryPanel({
         typeof data?.summary === "string" ? data.summary.trim() : "";
 
       if (!generated) {
-        throw new Error("The AI service returned an empty summary.");
+        throw new Error("The summary response was empty.");
       }
 
       setSummariesByNote((prev) => ({
@@ -164,22 +164,17 @@ export default function NoteSummaryPanel({
   return (
     <section
       className="ai-summary"
-      aria-label="AI Note Summary"
+      aria-label="AI Summary"
       aria-busy={isLoading}
     >
       <div className="ai-summary__header">
         <div className="ai-summary__title-group">
-          <span className="ai-summary__icon-badge" aria-hidden="true">
-            <Sparkles size={15} />
-          </span>
-          <div>
-            <h3 className="ai-summary__title">AI Summary</h3>
-            <p className="ai-summary__subtitle">
-              {hasUnsavedChanges
-                ? "Summarizes the saved version of this note"
-                : "Powered by Gemini AI"}
-            </p>
-          </div>
+          <h3 className="ai-summary__title">Summary</h3>
+          <p className="ai-summary__subtitle">
+            {hasUnsavedChanges
+              ? "Uses the last saved version of this note"
+              : "Key points extracted by AI"}
+          </p>
         </div>
 
         <div className="ai-summary__controls">
@@ -193,12 +188,12 @@ export default function NoteSummaryPanel({
             >
               {copiedNoteId === noteId ? (
                 <>
-                  <Check size={14} />
+                  <Check size={14} strokeWidth={1.5} />
                   <span>Copied</span>
                 </>
               ) : (
                 <>
-                  <Copy size={14} />
+                  <Copy size={14} strokeWidth={1.5} />
                   <span>Copy</span>
                 </>
               )}
@@ -213,18 +208,18 @@ export default function NoteSummaryPanel({
           >
             {isLoading ? (
               <>
-                <Loader2 size={15} className="spin" />
-                <span>Summarizing...</span>
+                <Loader2 size={14} strokeWidth={1.5} className="spin" />
+                <span>Summarizing</span>
               </>
             ) : summaryText ? (
               <>
-                <RefreshCw size={14} />
+                <RefreshCw size={14} strokeWidth={1.5} />
                 <span>Regenerate</span>
               </>
             ) : (
               <>
-                <Sparkles size={15} />
-                <span>Summarize with AI</span>
+                <Sparkles size={14} strokeWidth={1.5} />
+                <span>Summarize</span>
               </>
             )}
           </button>
@@ -233,30 +228,34 @@ export default function NoteSummaryPanel({
 
       {isLoading ? (
         <div className="ai-summary__loading" role="status">
-          <div className="ai-summary__shimmer ai-summary__shimmer--lg" />
-          <div className="ai-summary__shimmer ai-summary__shimmer--md" />
-          <div className="ai-summary__shimmer ai-summary__shimmer--sm" />
-          <span className="ai-summary__loading-label">
-            Generating concise bullet points and takeaways...
+          <div className="ai-summary__skeleton ai-summary__skeleton--lg" />
+          <div className="ai-summary__skeleton ai-summary__skeleton--md" />
+          <div className="ai-summary__skeleton ai-summary__skeleton--sm" />
+          <span className="ai-summary__loading-label mono-meta">
+            Extracting takeaways
           </span>
         </div>
       ) : errorMessage ? (
         <div className="ai-summary__error" role="alert">
-          <AlertCircle size={16} className="ai-summary__error-icon" />
+          <AlertCircle
+            size={16}
+            strokeWidth={1.5}
+            className="ai-summary__error-icon"
+          />
           <div className="ai-summary__error-body">
             <p>{errorMessage}</p>
             <div className="ai-summary__error-actions">
               <button
                 type="button"
-                className="ai-summary__retry-btn"
+                className="btn btn--secondary btn--sm"
                 onClick={handleSummarize}
                 disabled={disabled}
               >
-                Try Again
+                Retry
               </button>
               {errorStatus === 401 && (
                 <Link to="/login" className="ai-summary__login-link">
-                  Go to Sign In
+                  Sign in
                 </Link>
               )}
             </div>
@@ -265,12 +264,9 @@ export default function NoteSummaryPanel({
       ) : summaryText ? (
         <SummaryContent text={summaryText} />
       ) : (
-        <div className="ai-summary__empty">
-          <p>
-            Click <strong>Summarize with AI</strong> to extract 4–6 concise
-            bullet points and key takeaways from this note.
-          </p>
-        </div>
+        <p className="ai-summary__empty">
+          Generate concise bullet points from this saved note.
+        </p>
       )}
     </section>
   );

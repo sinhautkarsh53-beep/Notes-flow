@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Pencil, Trash2, Calendar, Layers, Loader2 } from "lucide-react";
+import { Pencil, Trash2, Layers, Loader2 } from "lucide-react";
 import { renderStrokesToCanvas } from "./canvasUtils";
 
 function DrawingThumbnail({ strokes }) {
@@ -41,7 +41,7 @@ export default function DrawingGallery({
     return (
       <section className="drawing-gallery" aria-label="Saved drawings">
         <div className="drawing-gallery__header">
-          <h2 className="drawing-gallery__title">Saved Drawings</h2>
+          <h2 className="drawing-gallery__title">Saved drawings</h2>
         </div>
         <div className="drawing-gallery__grid">
           {[1, 2, 3].map((idx) => (
@@ -59,23 +59,25 @@ export default function DrawingGallery({
     <section className="drawing-gallery" aria-label="Saved drawings">
       <div className="drawing-gallery__header">
         <div>
-          <h2 className="drawing-gallery__title">Saved Drawings</h2>
+          <h2 className="drawing-gallery__title">Saved drawings</h2>
           <p className="drawing-gallery__subtitle">
-            Click any drawing to open, edit, and save updates to PostgreSQL.
+            Select a sketch to open and continue editing
           </p>
         </div>
-        <span className="drawing-gallery__count">
+        <span className="drawing-gallery__count mono-meta">
           {drawings.length} {drawings.length === 1 ? "drawing" : "drawings"}
         </span>
       </div>
 
       {drawings.length === 0 ? (
         <div className="drawing-gallery__empty">
-          <Layers size={26} />
+          <div className="drawing-gallery__empty-icon" aria-hidden="true">
+            <Layers size={20} strokeWidth={1.5} />
+          </div>
           <h3>No saved drawings yet</h3>
           <p>
-            Sketch on the canvas above, give your drawing a title, and click{" "}
-            <strong>Save Drawing</strong> to store it in PostgreSQL.
+            Sketch on the canvas above, give it a title, and save it to your
+            library.
           </p>
         </div>
       ) : (
@@ -105,22 +107,25 @@ export default function DrawingGallery({
                 >
                   <DrawingThumbnail strokes={drawing.strokes} />
                   {isActive && (
-                    <span className="drawing-card__active-pill">Editing</span>
+                    <span className="drawing-card__active-tag mono-meta">
+                      Editing
+                    </span>
                   )}
                 </button>
 
                 <div className="drawing-card__body">
                   <div className="drawing-card__meta">
                     <h3 className="drawing-card__title">{drawing.title}</h3>
-                    <div className="drawing-card__details">
+                    <div className="drawing-card__details mono-meta">
                       <span>
-                        {strokeCount} {strokeCount === 1 ? "stroke" : "strokes"}
+                        {strokeCount}{" "}
+                        {strokeCount === 1 ? "stroke" : "strokes"}
                       </span>
                       {dateLabel && (
-                        <span className="drawing-card__date">
-                          <Calendar size={12} />
-                          {dateLabel}
-                        </span>
+                        <>
+                          <span aria-hidden="true">/</span>
+                          <span>{dateLabel}</span>
+                        </>
                       )}
                     </div>
                   </div>
@@ -128,10 +133,10 @@ export default function DrawingGallery({
                   <div className="drawing-card__actions">
                     <button
                       type="button"
-                      className="drawing-card__btn drawing-card__btn--open"
+                      className="drawing-card__btn"
                       onClick={() => onSelectDrawing(drawing)}
                     >
-                      <Pencil size={14} />
+                      <Pencil size={14} strokeWidth={1.5} />
                       <span>Open</span>
                     </button>
 
@@ -143,9 +148,13 @@ export default function DrawingGallery({
                       aria-label={`Delete ${drawing.title}`}
                     >
                       {isDeleting ? (
-                        <Loader2 size={14} className="spin" />
+                        <Loader2
+                          size={14}
+                          strokeWidth={1.5}
+                          className="spin"
+                        />
                       ) : (
-                        <Trash2 size={14} />
+                        <Trash2 size={14} strokeWidth={1.5} />
                       )}
                       <span>Delete</span>
                     </button>

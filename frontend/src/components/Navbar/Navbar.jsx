@@ -1,9 +1,13 @@
 import { Menu, Plus, RefreshCw } from "lucide-react";
+import SearchBar from "../SearchBar/SearchBar";
 import "../../styles/Navbar.css";
 
 const VIEW_LABELS = {
+  overview: "Overview",
   all: "All Notes",
   recent: "Recent Notes",
+  audio: "Audio Notes",
+  video: "Video Notes",
   settings: "Settings",
 };
 
@@ -13,8 +17,15 @@ export default function Navbar({
   onNewNote,
   onRefresh,
   isRefreshing,
-  connectionStatus,
+  searchQuery,
+  onSearchChange,
+  onSearchClear,
+  resultCount,
+  totalCount,
 }) {
+  const showSearch =
+    activeNav === "overview" || activeNav === "all" || activeNav === "recent";
+
   return (
     <header className="navbar">
       <div className="navbar__left">
@@ -24,7 +35,7 @@ export default function Navbar({
           onClick={onOpenSidebar}
           aria-label="Open navigation menu"
         >
-          <Menu size={20} />
+          <Menu size={18} strokeWidth={1.6} />
         </button>
 
         <div className="navbar__breadcrumb">
@@ -33,44 +44,45 @@ export default function Navbar({
             /
           </span>
           <span className="navbar__current">
-            {VIEW_LABELS[activeNav] || "Dashboard"}
+            {VIEW_LABELS[activeNav] || "Workspace"}
           </span>
         </div>
       </div>
 
-      <div className="navbar__right">
-        <div
-          className={`navbar__status-pill navbar__status-pill--${connectionStatus}`}
-          title="Express API Status (http://localhost:3000)"
-        >
-          <span className={`status-dot status-dot--${connectionStatus}`} />
-          <span className="navbar__status-label">
-            {connectionStatus === "connected" && "API Online"}
-            {connectionStatus === "syncing" && "Syncing"}
-            {connectionStatus === "error" && "API Offline"}
-          </span>
+      {showSearch && (
+        <div className="navbar__search">
+          <SearchBar
+            value={searchQuery}
+            onChange={onSearchChange}
+            onClear={onSearchClear}
+            resultCount={resultCount}
+            totalCount={totalCount}
+          />
         </div>
+      )}
 
+      <div className="navbar__right">
         <button
           type="button"
-          className="btn btn--ghost btn--icon"
+          className="navbar__icon-btn"
           onClick={onRefresh}
           disabled={isRefreshing}
-          title="Refresh notes from PostgreSQL"
+          title="Refresh notes"
           aria-label="Refresh notes"
         >
           <RefreshCw
-            size={17}
+            size={16}
+            strokeWidth={1.6}
             className={isRefreshing ? "spin" : ""}
           />
         </button>
 
         <button
           type="button"
-          className="btn btn--primary navbar__create-btn"
+          className="navbar__primary-btn"
           onClick={onNewNote}
         >
-          <Plus size={17} strokeWidth={2.3} />
+          <Plus size={16} strokeWidth={1.9} />
           <span>New Note</span>
         </button>
       </div>

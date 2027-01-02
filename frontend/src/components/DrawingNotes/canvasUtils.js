@@ -9,7 +9,7 @@ export function drawSmoothStroke(ctx, stroke) {
   const points = stroke.points;
   const lineWidth = Number(stroke.size) || 4;
   const color =
-    stroke.tool === "eraser" ? "#ffffff" : stroke.color || "#0f172a";
+    stroke.tool === "eraser" ? "#ffffff" : stroke.color || "#111111";
 
   ctx.save();
   ctx.lineCap = "round";

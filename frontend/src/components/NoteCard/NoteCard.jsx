@@ -1,8 +1,9 @@
-import { Pencil, Trash2, Calendar, Hash } from "lucide-react";
+import { Pencil, Trash2, ArrowUpRight, Clock } from "lucide-react";
 import "../../styles/NoteCard.css";
 
-function formatOptionalDate(note) {
-  const rawDate = note.created_at || note.createdAt;
+function formatTimestamp(note) {
+  const rawDate =
+    note.updated_at || note.updatedAt || note.created_at || note.createdAt;
   if (!rawDate) return null;
   const parsed = new Date(rawDate);
   if (Number.isNaN(parsed.getTime())) return null;
@@ -19,13 +20,8 @@ function countWords(text) {
   return trimmed.split(/\s+/).length;
 }
 
-export default function NoteCard({
-  note,
-  viewMode,
-  onEdit,
-  onDelete,
-}) {
-  const createdDate = formatOptionalDate(note);
+export default function NoteCard({ note, viewMode, onEdit, onDelete }) {
+  const timestamp = formatTimestamp(note);
   const words = countWords(note.content);
 
   const handleCardKeyDown = (e) => {
@@ -44,20 +40,45 @@ export default function NoteCard({
       onKeyDown={handleCardKeyDown}
       tabIndex={0}
       role="button"
-      aria-label={`Edit note ${note.title}`}
+      aria-label={`Open note ${note.title}`}
     >
-      <div className="note-card__body">
-        <div className="note-card__meta-top">
-          <span className="note-card__id">
-            <Hash size={12} />
-            {note.id}
+      <div className="note-card__main">
+        <div className="note-card__top">
+          <span className="note-card__tag mono-meta">
+            {timestamp ? (
+              <>
+                <Clock size={11} strokeWidth={1.6} aria-hidden="true" />
+                <span>{timestamp}</span>
+              </>
+            ) : (
+              <span>Note #{note.id}</span>
+            )}
           </span>
-          {createdDate && (
-            <span className="note-card__date">
-              <Calendar size={12} />
-              {createdDate}
-            </span>
-          )}
+
+          <div
+            className="note-card__actions"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="note-card__action-btn"
+              onClick={() => onEdit(note)}
+              aria-label={`Edit ${note.title}`}
+              title="Edit note"
+            >
+              <Pencil size={13} strokeWidth={1.6} />
+            </button>
+
+            <button
+              type="button"
+              className="note-card__action-btn note-card__action-btn--delete"
+              onClick={() => onDelete(note)}
+              aria-label={`Delete ${note.title}`}
+              title="Delete note"
+            >
+              <Trash2 size={13} strokeWidth={1.6} />
+            </button>
+          </div>
         </div>
 
         <h3 className="note-card__title">{note.title}</h3>
@@ -65,36 +86,41 @@ export default function NoteCard({
       </div>
 
       <div className="note-card__footer">
-        <span className="note-card__words">
+        <span className="note-card__words mono-meta">
           {words} {words === 1 ? "word" : "words"}
         </span>
 
-        <div
-          className="note-card__actions"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <button
-            type="button"
-            className="note-card__action-btn note-card__action-btn--edit"
-            onClick={() => onEdit(note)}
-            aria-label={`Edit ${note.title}`}
-            title="Edit note"
+        {viewMode === "list" ? (
+          <div
+            className="note-card__list-actions"
+            onClick={(e) => e.stopPropagation()}
           >
-            <Pencil size={15} />
-            <span>Edit</span>
-          </button>
+            <button
+              type="button"
+              className="note-card__action-btn"
+              onClick={() => onEdit(note)}
+              aria-label={`Edit ${note.title}`}
+              title="Edit note"
+            >
+              <Pencil size={13} strokeWidth={1.6} />
+            </button>
 
-          <button
-            type="button"
-            className="note-card__action-btn note-card__action-btn--delete"
-            onClick={() => onDelete(note)}
-            aria-label={`Delete ${note.title}`}
-            title="Delete note"
-          >
-            <Trash2 size={15} />
-            <span>Delete</span>
-          </button>
-        </div>
+            <button
+              type="button"
+              className="note-card__action-btn note-card__action-btn--delete"
+              onClick={() => onDelete(note)}
+              aria-label={`Delete ${note.title}`}
+              title="Delete note"
+            >
+              <Trash2 size={13} strokeWidth={1.6} />
+            </button>
+          </div>
+        ) : (
+          <span className="note-card__open" aria-hidden="true">
+            <span>Open</span>
+            <ArrowUpRight size={13} strokeWidth={1.7} />
+          </span>
+        )}
       </div>
     </article>
   );

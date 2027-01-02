@@ -15,7 +15,12 @@ export default function AuthAlert({ type = "error", message, onDismiss }) {
       className={`auth-alert auth-alert--${type}`}
       role={type === "error" ? "alert" : "status"}
     >
-      <Icon size={17} className="auth-alert__icon" aria-hidden="true" />
+      <Icon
+        size={16}
+        strokeWidth={1.5}
+        className="auth-alert__icon"
+        aria-hidden="true"
+      />
       <span className="auth-alert__text">{message}</span>
       {onDismiss && (
         <button
@@ -24,7 +29,7 @@ export default function AuthAlert({ type = "error", message, onDismiss }) {
           onClick={onDismiss}
           aria-label="Dismiss message"
         >
-          <X size={15} />
+          <X size={14} strokeWidth={1.5} />
         </button>
       )}
     </div>

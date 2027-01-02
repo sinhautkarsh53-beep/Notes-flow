@@ -45,10 +45,10 @@ export default function NoteEditor({
   const validate = () => {
     const nextErrors = {};
     if (!title.trim()) {
-      nextErrors.title = "Title is required and cannot be empty.";
+      nextErrors.title = "Title is required.";
     }
     if (!content.trim()) {
-      nextErrors.content = "Content is required and cannot be empty.";
+      nextErrors.content = "Content is required.";
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -69,6 +69,8 @@ export default function NoteEditor({
     }
   };
 
+  const wordCount = content.trim() ? content.trim().split(/\s+/).length : 0;
+
   return (
     <div
       className="modal-overlay"
@@ -84,11 +86,11 @@ export default function NoteEditor({
         <div className="note-editor__header">
           <div className="note-editor__heading-group">
             <h2 id="note-editor-heading" className="note-editor__title">
-              {isEditing ? "Edit Note" : "Create New Note"}
+              {isEditing ? "Edit note" : "New note"}
             </h2>
-            {isEditing && (
-              <span className="note-editor__badge">Note #{note.id}</span>
-            )}
+            <span className="note-editor__meta mono-meta">
+              {wordCount} {wordCount === 1 ? "word" : "words"}
+            </span>
           </div>
 
           <button
@@ -98,14 +100,14 @@ export default function NoteEditor({
             disabled={isSaving}
             aria-label="Close editor"
           >
-            <X size={18} />
+            <X size={18} strokeWidth={1.5} />
           </button>
         </div>
 
         <form className="note-editor__form" onSubmit={handleSubmit} noValidate>
           {serverError && (
             <div className="form-alert" role="alert">
-              <AlertCircle size={16} />
+              <AlertCircle size={16} strokeWidth={1.5} />
               <span>{serverError}</span>
             </div>
           )}
@@ -115,19 +117,23 @@ export default function NoteEditor({
               <label htmlFor="note-title-input" className="form-label">
                 Title
               </label>
-              <span className="form-hint">{title.trim().length} chars</span>
+              <span className="form-hint mono-meta">
+                {title.trim().length} chars
+              </span>
             </div>
             <input
               ref={titleInputRef}
               id="note-title-input"
               type="text"
-              className={`form-input ${errors.title ? "form-input--error" : ""}`}
+              className={`form-input form-input--title ${
+                errors.title ? "form-input--error" : ""
+              }`}
               value={title}
               onChange={(e) => {
                 setTitle(e.target.value);
                 if (errors.title) setErrors((prev) => ({ ...prev, title: "" }));
               }}
-              placeholder="e.g. System Architecture Decisions"
+              placeholder="Note title"
               disabled={isSaving}
             />
             {errors.title && (
@@ -142,16 +148,13 @@ export default function NoteEditor({
               <label htmlFor="note-content-input" className="form-label">
                 Content
               </label>
-              <span className="form-hint">
-                {content.trim() ? content.trim().split(/\s+/).length : 0} words
-              </span>
             </div>
             <textarea
               id="note-content-input"
               className={`form-textarea ${
                 errors.content ? "form-input--error" : ""
               }`}
-              rows={8}
+              rows={9}
               value={content}
               onChange={(e) => {
                 setContent(e.target.value);
@@ -159,7 +162,7 @@ export default function NoteEditor({
                   setErrors((prev) => ({ ...prev, content: "" }));
               }}
               onKeyDown={handleTextareaKeyDown}
-              placeholder="Write your thoughts, meeting notes, or technical specs..."
+              placeholder="Write your note"
               disabled={isSaving}
             />
             {errors.content && (
@@ -171,7 +174,10 @@ export default function NoteEditor({
 
           <div className="note-editor__footer">
             <span className="note-editor__shortcut">
-              Tip: Press Ctrl + Enter to save
+              <kbd className="kbd">Ctrl</kbd>
+              <span aria-hidden="true">+</span>
+              <kbd className="kbd">Enter</kbd>
+              <span>to save</span>
             </span>
 
             <div className="note-editor__actions">
@@ -190,13 +196,13 @@ export default function NoteEditor({
               >
                 {isSaving ? (
                   <>
-                    <Loader2 size={16} className="spin" />
-                    <span>Saving...</span>
+                    <Loader2 size={16} strokeWidth={1.5} className="spin" />
+                    <span>Saving</span>
                   </>
                 ) : (
                   <>
-                    <Save size={16} />
-                    <span>{isEditing ? "Save Changes" : "Save Note"}</span>
+                    <Save size={16} strokeWidth={1.5} />
+                    <span>{isEditing ? "Save changes" : "Save note"}</span>
                   </>
                 )}
               </button>

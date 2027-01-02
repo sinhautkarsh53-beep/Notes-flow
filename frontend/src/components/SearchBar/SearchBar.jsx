@@ -10,19 +10,24 @@ export default function SearchBar({
 }) {
   return (
     <div className="searchbar">
-      <Search size={17} className="searchbar__icon" aria-hidden="true" />
+      <Search
+        size={15}
+        strokeWidth={1.6}
+        className="searchbar__icon"
+        aria-hidden="true"
+      />
       <input
         type="search"
         className="searchbar__input"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Search notes by title or content..."
-        aria-label="Search notes by title or content"
+        placeholder="Search notes by title or content"
+        aria-label="Search notes"
       />
       {value ? (
         <div className="searchbar__actions">
-          <span className="searchbar__count">
-            {resultCount} of {totalCount}
+          <span className="searchbar__count mono-meta">
+            {resultCount}/{totalCount}
           </span>
           <button
             type="button"
@@ -30,7 +35,7 @@ export default function SearchBar({
             onClick={onClear}
             aria-label="Clear search"
           >
-            <X size={15} />
+            <X size={13} strokeWidth={1.7} />
           </button>
         </div>
       ) : null}

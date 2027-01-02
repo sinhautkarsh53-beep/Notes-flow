@@ -1,12 +1,12 @@
 .navbar {
-  height: var(--navbar-height);
-  background-color: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border-subtle);
-  padding: 0 28px;
+  height: 60px;
+  background-color: var(--d-bg);
+  border-bottom: 1px solid var(--d-border);
+  padding: 0 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
   position: sticky;
   top: 0;
   z-index: 20;
@@ -16,79 +16,120 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .navbar__menu-btn {
   display: none;
-  background: transparent;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  color: var(--text-primary);
+  background: var(--d-card);
+  border: 1px solid var(--d-border);
+  border-radius: 8px;
+  color: var(--d-text);
   width: 36px;
   height: 36px;
   align-items: center;
   justify-content: center;
+  transition: background-color 140ms var(--ease);
 }
 
 .navbar__menu-btn:hover {
-  background-color: var(--bg-subtle);
+  background-color: var(--d-surface);
 }
 
 .navbar__breadcrumb {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.9rem;
+  gap: 7px;
+  font-size: 13px;
 }
 
 .navbar__workspace {
-  color: var(--text-muted);
-  font-weight: 500;
+  color: var(--d-text-muted);
+  font-weight: 400;
 }
 
 .navbar__separator {
-  color: var(--border-strong);
+  color: var(--d-border-strong);
 }
 
 .navbar__current {
-  color: var(--text-primary);
+  color: var(--d-text);
   font-weight: 600;
+}
+
+.navbar__search {
+  flex: 1;
+  max-width: 440px;
+  display: flex;
+  justify-content: center;
 }
 
 .navbar__right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
-.navbar__status-pill {
+.navbar__icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--d-border);
+  background-color: var(--d-card);
+  color: var(--d-text-secondary);
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-size: 0.78rem;
+  justify-content: center;
+  box-shadow: var(--d-shadow-xs);
+  transition: background-color 140ms var(--ease),
+    border-color 140ms var(--ease),
+    color 140ms var(--ease);
+}
+
+.navbar__icon-btn:hover:not(:disabled) {
+  background-color: var(--d-surface);
+  border-color: var(--d-border-strong);
+  color: var(--d-text);
+}
+
+.navbar__icon-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.navbar__primary-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--d-accent);
+  background-color: var(--d-accent);
+  color: #ffffff;
+  font-size: 13px;
   font-weight: 500;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface);
-  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  box-shadow: var(--d-shadow-xs);
+  transition: background-color 140ms var(--ease),
+    border-color 140ms var(--ease),
+    transform 140ms var(--ease);
 }
 
-.navbar__status-pill--connected {
-  background-color: var(--success-soft);
-  border-color: rgba(5, 150, 105, 0.18);
-  color: #065f46;
+.navbar__primary-btn:hover {
+  background-color: var(--d-accent-hover);
+  border-color: var(--d-accent-hover);
 }
 
-.navbar__status-pill--error {
-  background-color: var(--danger-soft);
-  border-color: rgba(220, 38, 38, 0.18);
-  color: #991b1b;
+.navbar__primary-btn:active {
+  transform: scale(0.98);
 }
 
 @media (max-width: 960px) {
   .navbar {
-    padding: 0 18px;
+    padding: 0 20px;
+    gap: 12px;
   }
 
   .navbar__menu-btn {
@@ -96,22 +137,25 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 720px) {
+  .navbar__search {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
   .navbar__workspace,
-  .navbar__separator,
-  .navbar__status-label {
+  .navbar__separator {
     display: none;
   }
 
-  .navbar__status-pill {
-    padding: 7px;
-  }
-
-  .navbar__create-btn span {
+  .navbar__primary-btn span {
     display: none;
   }
 
-  .navbar__create-btn {
-    padding: 9px 11px;
+  .navbar__primary-btn {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
   }
 }

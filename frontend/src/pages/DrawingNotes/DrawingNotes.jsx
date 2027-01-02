@@ -5,7 +5,6 @@ import {
   Layers,
   FilePlus2,
   RefreshCw,
-  PenTool,
   X,
   Trash2,
   AlertTriangle,
@@ -22,6 +21,7 @@ import DrawingCanvas from "../../components/DrawingNotes/DrawingCanvas";
 import DrawingGallery from "../../components/DrawingNotes/DrawingGallery";
 import AuthAlert from "../../components/Auth/AuthAlert";
 import "../../styles/Auth.css";
+import "../../styles/Modal.css";
 import "../../styles/DrawingNotes.css";
 
 const INITIAL_HISTORY = {
@@ -32,7 +32,7 @@ const INITIAL_HISTORY = {
 
 export default function DrawingNotes() {
   const [tool, setTool] = useState("pen");
-  const [color, setColor] = useState("#0f172a");
+  const [color, setColor] = useState("#111111");
   const [brushSize, setBrushSize] = useState(4);
 
   const [title, setTitle] = useState("");
@@ -172,7 +172,7 @@ export default function DrawingNotes() {
     if (!trimmedTitle) {
       setAlert({
         type: "error",
-        message: "Please enter a title before saving your drawing.",
+        message: "Enter a title before saving your drawing.",
       });
       return;
     }
@@ -192,7 +192,7 @@ export default function DrawingNotes() {
         setTitle(updated.title);
         setAlert({
           type: "success",
-          message: `Updated "${updated.title}" in PostgreSQL.`,
+          message: `Updated "${updated.title}".`,
         });
       } else {
         const created = await createDrawing({
@@ -204,7 +204,7 @@ export default function DrawingNotes() {
         setTitle(created.title);
         setAlert({
           type: "success",
-          message: `Saved "${created.title}" to PostgreSQL.`,
+          message: `Saved "${created.title}".`,
         });
       }
     } catch (err) {
@@ -247,49 +247,50 @@ export default function DrawingNotes() {
 
   return (
     <div className="drawing-page">
-      <div className="drawing-bg" aria-hidden="true">
-        <div className="drawing-bg__glow drawing-bg__glow--primary" />
-        <div className="drawing-bg__glow drawing-bg__glow--secondary" />
-      </div>
-
       <header className="drawing-topbar">
         <div className="drawing-topbar__left">
-          <Link to="/" className="drawing-back-link">
-            <ArrowLeft size={16} />
-            <span>Back to Notes</span>
+          <Link to="/" className="btn btn--ghost btn--sm drawing-back-link">
+            <ArrowLeft size={16} strokeWidth={1.5} />
+            <span>Notes</span>
           </Link>
 
+          <span className="drawing-topbar__divider" aria-hidden="true" />
+
           <div className="drawing-brand">
-            <div className="drawing-brand__logo" aria-hidden="true">
-              <Layers size={18} strokeWidth={2.2} />
+            <div className="brand-mark" aria-hidden="true">
+              <Layers size={16} strokeWidth={1.5} />
             </div>
             <span className="drawing-brand__name">NotesFlow</span>
-            <span className="drawing-brand__pill">
-              <PenTool size={12} />
-              Drawing Notes
+            <span className="drawing-brand__slash" aria-hidden="true">
+              /
             </span>
+            <span className="drawing-brand__section">Drawing Notes</span>
           </div>
         </div>
 
         <div className="drawing-topbar__right">
           <button
             type="button"
-            className="drawing-ghost-btn"
+            className="btn btn--ghost btn--sm"
             onClick={() => loadDrawings({ silent: true })}
             disabled={isRefreshing}
             title="Refresh saved drawings"
           >
-            <RefreshCw size={15} className={isRefreshing ? "spin" : ""} />
-            <span>Sync</span>
+            <RefreshCw
+              size={16}
+              strokeWidth={1.5}
+              className={isRefreshing ? "spin" : ""}
+            />
+            <span className="drawing-hide-mobile">Sync</span>
           </button>
 
           <button
             type="button"
-            className="drawing-secondary-btn"
+            className="btn btn--secondary btn--sm"
             onClick={handleStartNewDrawing}
           >
-            <FilePlus2 size={15} />
-            <span>New Canvas</span>
+            <FilePlus2 size={16} strokeWidth={1.5} />
+            <span>New canvas</span>
           </button>
         </div>
       </header>
@@ -298,10 +299,11 @@ export default function DrawingNotes() {
         <section className="drawing-studio">
           <div className="drawing-studio__header">
             <div className="drawing-title-wrap">
-              <label htmlFor="drawing-title-input" className="drawing-title-label">
-                {activeDrawingId
-                  ? `Editing Drawing #${activeDrawingId}`
-                  : "New Drawing Title"}
+              <label
+                htmlFor="drawing-title-input"
+                className="drawing-title-label"
+              >
+                {activeDrawingId ? "Editing saved drawing" : "Drawing title"}
               </label>
               <input
                 id="drawing-title-input"
@@ -309,16 +311,14 @@ export default function DrawingNotes() {
                 className="drawing-title-input"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="e.g. Architecture Diagram, Wireframe, Lecture Sketch..."
+                placeholder="Untitled sketch"
                 maxLength={120}
               />
             </div>
 
-            <div className="drawing-studio__stats">
-              <span>
-                {history.present.length}{" "}
-                {history.present.length === 1 ? "stroke" : "strokes"}
-              </span>
+            <div className="drawing-studio__stats mono-meta">
+              {history.present.length}{" "}
+              {history.present.length === 1 ? "stroke" : "strokes"}
             </div>
           </div>
 
@@ -371,43 +371,43 @@ export default function DrawingNotes() {
 
       {drawingToDelete && (
         <div
-          className="drawing-modal-overlay"
+          className="modal-overlay"
           onClick={() => !deletingId && setDrawingToDelete(null)}
           role="dialog"
           aria-modal="true"
           aria-labelledby="delete-drawing-heading"
         >
           <div
-            className="drawing-modal-card"
+            className="modal-card confirm-modal"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="drawing-modal-card__top">
-              <div className="drawing-modal-card__icon" aria-hidden="true">
-                <AlertTriangle size={20} />
+            <div className="confirm-modal__header">
+              <div className="confirm-modal__icon" aria-hidden="true">
+                <AlertTriangle size={18} strokeWidth={1.5} />
               </div>
               <button
                 type="button"
-                className="drawing-modal-close"
+                className="modal-close-btn"
                 onClick={() => setDrawingToDelete(null)}
                 disabled={Boolean(deletingId)}
                 aria-label="Cancel deletion"
               >
-                <X size={17} />
+                <X size={18} strokeWidth={1.5} />
               </button>
             </div>
 
-            <h2 id="delete-drawing-heading" className="drawing-modal-card__title">
-              Delete this drawing?
+            <h2 id="delete-drawing-heading" className="confirm-modal__title">
+              Delete drawing
             </h2>
-            <p className="drawing-modal-card__desc">
-              You are about to permanently delete{" "}
-              <strong>“{drawingToDelete.title}”</strong> from PostgreSQL.
+            <p className="confirm-modal__desc">
+              Permanently remove <strong>“{drawingToDelete.title}”</strong>?
+              This cannot be undone.
             </p>
 
-            <div className="drawing-modal-card__actions">
+            <div className="confirm-modal__actions">
               <button
                 type="button"
-                className="drawing-secondary-btn"
+                className="btn btn--secondary"
                 onClick={() => setDrawingToDelete(null)}
                 disabled={Boolean(deletingId)}
               >
@@ -415,19 +415,19 @@ export default function DrawingNotes() {
               </button>
               <button
                 type="button"
-                className="drawing-danger-btn"
+                className="btn btn--danger"
                 onClick={handleConfirmDelete}
                 disabled={Boolean(deletingId)}
               >
                 {deletingId ? (
                   <>
-                    <Loader2 size={15} className="spin" />
-                    <span>Deleting...</span>
+                    <Loader2 size={16} strokeWidth={1.5} className="spin" />
+                    <span>Deleting</span>
                   </>
                 ) : (
                   <>
-                    <Trash2 size={15} />
-                    <span>Delete Drawing</span>
+                    <Trash2 size={16} strokeWidth={1.5} />
+                    <span>Delete</span>
                   </>
                 )}
               </button>

@@ -25,22 +25,20 @@ export default function AuthInput({
       </label>
 
       <div
-        className={`auth-input-wrap ${
-          error ? "auth-input-wrap--error" : ""
-        }`}
+        className={`auth-input-wrap ${error ? "auth-input-wrap--error" : ""}`}
       >
         {Icon && (
           <span className="auth-input-wrap__icon" aria-hidden="true">
-            <Icon size={17} strokeWidth={1.9} />
+            <Icon size={16} strokeWidth={1.5} />
           </span>
         )}
 
         <input
           id={id}
           type={resolvedType}
-          className={`auth-input ${
-            Icon ? "auth-input--with-icon" : ""
-          } ${isPassword ? "auth-input--with-toggle" : ""}`}
+          className={`auth-input ${Icon ? "auth-input--with-icon" : ""} ${
+            isPassword ? "auth-input--with-toggle" : ""
+          }`}
           value={value}
           onChange={onChange}
           placeholder={placeholder}
@@ -60,7 +58,11 @@ export default function AuthInput({
             aria-label={showPassword ? "Hide password" : "Show password"}
             title={showPassword ? "Hide password" : "Show password"}
           >
-            {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+            {showPassword ? (
+              <EyeOff size={16} strokeWidth={1.5} />
+            ) : (
+              <Eye size={16} strokeWidth={1.5} />
+            )}
           </button>
         )}
       </div>

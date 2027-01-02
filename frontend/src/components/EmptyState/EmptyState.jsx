@@ -10,36 +10,40 @@ export default function EmptyState({
   return (
     <div className="empty-state">
       <div className="empty-state__icon" aria-hidden="true">
-        {isSearchResult ? <SearchX size={28} /> : <FilePlus2 size={28} />}
+        {isSearchResult ? (
+          <SearchX size={20} strokeWidth={1.6} />
+        ) : (
+          <FilePlus2 size={20} strokeWidth={1.6} />
+        )}
       </div>
 
       <h3 className="empty-state__title">
-        {isSearchResult ? "No matching notes found" : "Your workspace is empty"}
+        {isSearchResult ? "No matching notes" : "No notes yet"}
       </h3>
 
       <p className="empty-state__description">
         {isSearchResult
-          ? `No notes matched "${searchQuery}". Try a different keyword or clear the search filter.`
-          : "Create your first note to capture ideas, study topics, or project tasks directly in PostgreSQL."}
+          ? `Nothing matched "${searchQuery}". Try another keyword or clear your search filter.`
+          : "Create your first note to capture ideas, meeting summaries, or project drafts."}
       </p>
 
       {isSearchResult ? (
         <button
           type="button"
-          className="btn btn--secondary"
+          className="dash-btn dash-btn--secondary"
           onClick={onClearSearch}
         >
-          <RotateCcw size={16} />
-          <span>Clear Search</span>
+          <RotateCcw size={15} strokeWidth={1.6} />
+          <span>Clear search</span>
         </button>
       ) : (
         <button
           type="button"
-          className="btn btn--primary"
+          className="dash-btn dash-btn--primary"
           onClick={onCreateNote}
         >
-          <Plus size={16} />
-          <span>Create First Note</span>
+          <Plus size={15} strokeWidth={1.8} />
+          <span>Create note</span>
         </button>
       )}
     </div>
